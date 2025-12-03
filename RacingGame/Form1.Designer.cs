@@ -38,6 +38,10 @@
             this.enemy3 = new System.Windows.Forms.PictureBox();
             this.enemy4 = new System.Windows.Forms.PictureBox();
             this.enemy1 = new System.Windows.Forms.PictureBox();
+            this.Fail = new System.Windows.Forms.Label();
+            this.restart = new System.Windows.Forms.Button();
+            this.money = new System.Windows.Forms.PictureBox();
+            this.score = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.player)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
@@ -45,6 +49,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.enemy3)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.enemy4)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.enemy1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.money)).BeginInit();
             this.SuspendLayout();
             // 
             // pictureBox1
@@ -133,6 +138,51 @@
             this.enemy1.TabStop = false;
             this.enemy1.Tag = "90";
             // 
+            // Fail
+            // 
+            this.Fail.AutoSize = true;
+            this.Fail.BackColor = System.Drawing.Color.Transparent;
+            this.Fail.Font = new System.Drawing.Font("Segoe Print", 48F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.Fail.Location = new System.Drawing.Point(304, 258);
+            this.Fail.Name = "Fail";
+            this.Fail.Size = new System.Drawing.Size(233, 112);
+            this.Fail.TabIndex = 7;
+            this.Fail.Text = "Failed";
+            // 
+            // restart
+            // 
+            this.restart.BackColor = System.Drawing.SystemColors.ControlDark;
+            this.restart.Font = new System.Drawing.Font("Microsoft Sans Serif", 20.25F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.restart.ForeColor = System.Drawing.Color.Black;
+            this.restart.Location = new System.Drawing.Point(309, 373);
+            this.restart.Name = "restart";
+            this.restart.Size = new System.Drawing.Size(228, 47);
+            this.restart.TabIndex = 8;
+            this.restart.Text = "Перезапустить";
+            this.restart.UseVisualStyleBackColor = false;
+            this.restart.Click += new System.EventHandler(this.restart_Click);
+            // 
+            // money
+            // 
+            this.money.BackColor = System.Drawing.Color.Transparent;
+            this.money.Image = ((System.Drawing.Image)(resources.GetObject("money.Image")));
+            this.money.Location = new System.Drawing.Point(2500, 215);
+            this.money.Name = "money";
+            this.money.Size = new System.Drawing.Size(44, 49);
+            this.money.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.money.TabIndex = 9;
+            this.money.TabStop = false;
+            // 
+            // score
+            // 
+            this.score.BackColor = System.Drawing.Color.Transparent;
+            this.score.Font = new System.Drawing.Font("Segoe Print", 26.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.score.Location = new System.Drawing.Point(12, 0);
+            this.score.Name = "score";
+            this.score.Size = new System.Drawing.Size(172, 59);
+            this.score.TabIndex = 10;
+            this.score.Text = "score: 0";
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -140,6 +190,10 @@
             this.BackColor = System.Drawing.SystemColors.ControlDarkDark;
             this.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("$this.BackgroundImage")));
             this.ClientSize = new System.Drawing.Size(840, 650);
+            this.Controls.Add(this.score);
+            this.Controls.Add(this.money);
+            this.Controls.Add(this.restart);
+            this.Controls.Add(this.Fail);
             this.Controls.Add(this.enemy1);
             this.Controls.Add(this.enemy4);
             this.Controls.Add(this.enemy3);
@@ -161,7 +215,9 @@
             ((System.ComponentModel.ISupportInitialize)(this.enemy3)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.enemy4)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.enemy1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.money)).EndInit();
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 
@@ -175,6 +231,10 @@
         private System.Windows.Forms.PictureBox enemy3;
         private System.Windows.Forms.PictureBox enemy4;
         private System.Windows.Forms.PictureBox enemy1;
+        private System.Windows.Forms.Label Fail;
+        private System.Windows.Forms.Button restart;
+        private System.Windows.Forms.PictureBox money;
+        private System.Windows.Forms.Label score;
     }
 }
 

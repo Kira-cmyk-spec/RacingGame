@@ -13,7 +13,8 @@ namespace RacingGame
     public partial class Form1 : Form
     {
         private Point pos;
-        private bool dragging;
+        private bool dragging, lose=false;
+        private int countscore = 0;
 
         public Form1()
         {
@@ -24,6 +25,9 @@ namespace RacingGame
             pictureBox3.MouseDown += MouseClickDown;
             pictureBox3.MouseUp += MouseClickUp;
             pictureBox3.MouseMove += MouseClickMove;
+            Fail.Visible = false;
+            restart.Visible = false;
+            KeyPreview = true;
         }
 
         private void MouseClickDown(object sender, MouseEventArgs e)
@@ -76,6 +80,14 @@ namespace RacingGame
             enemy3.Left -= carspeed;
             enemy4.Left -= carspeed;
 
+            money.Left -= speed;
+            if (money.Left <= -840)
+            {
+                money.Left = 1000;
+                Random rand = new Random();
+                money.Top = rand.Next(12, 495);
+            }
+
             if (pictureBox1.Left <= -840)
             {
                 pictureBox1.Left = 0;
@@ -89,7 +101,7 @@ namespace RacingGame
             }
             if (enemy2.Left <= -840)
             {
-                enemy2.Left = 1500;
+                enemy2.Left = 1500;           
                 Random rand = new Random();
                 enemy2.Top = rand.Next(12, 495);
             }
@@ -109,11 +121,23 @@ namespace RacingGame
             if(player.Bounds.IntersectsWith(enemy1.Bounds) || player.Bounds.IntersectsWith(enemy2.Bounds) || player.Bounds.IntersectsWith(enemy3.Bounds) || player.Bounds.IntersectsWith(enemy4.Bounds) )
             {
                 timer.Enabled = false;
+                Fail.Visible = true;
+                restart.Visible = true;
+                lose = true;
+            }
+            if(player.Bounds.IntersectsWith(money.Bounds))
+            {
+                countscore++;
+                score.Text = "score: " + countscore.ToString();
+                money.Left = 1000;
+                Random rand = new Random();
+                money.Top = rand.Next(12, 495);
             }
         }
 
         private void Form1_KeyDown(object sender, KeyEventArgs e)
         {
+            if (lose) return;
             int speed = 20;
             if((e.KeyCode == Keys.Left || e.KeyCode == Keys.A) && player.Left > 10)
             {
@@ -131,6 +155,24 @@ namespace RacingGame
             {
                 player.Top -= speed;
             }
+        }
+        
+        private void restart_Click(object sender, EventArgs e)
+        {
+            enemy2.Left = 1500;
+            enemy1.Left = 1100;
+            enemy4.Left = 1000;
+            enemy3.Left = 2000;
+            Fail.Visible = false;
+            restart.Visible = false; 
+            timer.Enabled = true;
+            lose = false;
+            countscore = 0;
+            score.Text = "score: 0";
+            money.Left = 1000;
+            Random rand = new Random();
+            money.Top = rand.Next(12, 495);
+
         }
     }
 }
